@@ -70,8 +70,15 @@ def delete_student(roll_no):
     conn.commit()
     print("students delete successfully ")
     conn.close()
-    
-    
+
+def search_student_by_roll(roll_no):
+    conn = get_connection()
+    cursor = conn.cursor()
+    query = "SELECT * FROM students WHERE roll_no = %s "
+    cursor.execute(query,(roll_no,))
+    student = cursor.fetchone()
+    conn.close()
+    return student
 # print("All Students:", view_all_students())
 # update_marks(101, 95.0)
 # print("After Update:", view_all_students())
